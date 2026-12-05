@@ -3,9 +3,9 @@
 # copy necessary binary packages into setupliveimage per packages-YYYYMMDD.list
 #
 
-PKGSRCDIR=/usr/pkgsrc
-RELEASE=11.0
-PKGSRC_VER=${RELEASE}_2026Q2
+PKGSRCDIR=/work/pkgsrc
+RELEASE=11.1
+PKGSRC_VER=${RELEASE}_2026Q3
 
 #PACKAGESDIR_I386=${PKGSRCDIR}/packages/i386/${PKGSRC_VER}/All
 #PACKAGESDIR_X86_64=${PKGSRCDIR}/packages/x86_64/${PKGSRC_VER}/All
