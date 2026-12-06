@@ -42,7 +42,7 @@ case "${ROOTDEV}" in
 	;;
 esac
 
-if [ "${BLOCKDEV}"X != "${BOOTDISK}"X ] ; then
+if [ "${BLOCKDEV}" != "${BOOTDISK}" ] ; then
 	echo "Error: root file system device (${BLOCKDEV}) is not ${BOOTDISK}"
 	exit 1
 fi
@@ -76,11 +76,11 @@ GPTSWAPLABEL=@@DISKNAME@@_swap
 # check label names
 ROOTLABEL=$(gpt show -i 2 ${BLOCKDEV} | grep ^Label: | sed -e 's/Label: //g')
 SWAPLABEL=$(gpt show -i 3 ${BLOCKDEV} | grep ^Label: | sed -e 's/Label: //g')
-if [ "${ROOTLABEL}"X != "${GPTROOTLABEL}"X ]; then
+if [ "${ROOTLABEL}" != "${GPTROOTLABEL}" ]; then
 	echo Error: unexpected root label : \"${ROOTLABEL}\"
 	exit 1
 fi
-if [ "${SWAPLABEL}"X != "${GPTSWAPLABEL}"X ]; then
+if [ "${SWAPLABEL}" != "${GPTSWAPLABEL}" ]; then
 	echo Error: unexpected swap label : \"${SWAPLABEL}\"
 	exit 1
 fi
@@ -131,7 +131,7 @@ disklabel -r ${BOOTDISK} > /tmp/disklabel.${BOOTDISK}
 
 # check disk name in disklabel
 DISKNAME=$(sed -n -e '/^disk: /s/.*: //p' /tmp/disklabel.${BOOTDISK})
-if [ "${DISKNAME}"X != "@@DISKNAME@@"X ]; then
+if [ "${DISKNAME}" != "@@DISKNAME@@" ]; then
 	echo Error: unexpected disk name: ${DISKNAME}
 	exit 1
 fi
