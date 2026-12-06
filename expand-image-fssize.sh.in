@@ -114,7 +114,7 @@ fsck_ffs -p /dev/r${ROOTPART}
 # update GPT partitions
 echo Updating GPT partitions...
 gpt resizedisk ${BLOCKDEV}
-gpt remove -i 3 ${BLOCKDEV}		# remove original swap partitoin
+gpt remove -i 3 ${BLOCKDEV}		# remove original swap partition
 gpt add -a 1m -b ${SWAPOFFSET} -s ${SWAPSECTORS} -i 3 \
     -t swap -l ${SWAPLABEL} ${BLOCKDEV}	# add new swap partition at the end
 gpt resize -i 2 ${BLOCKDEV}		# expand FFS partition
