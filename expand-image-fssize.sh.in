@@ -106,6 +106,8 @@ fi
 # calculate new disk parameters
 SWAPSECTORS=${ORIGSWAPSECTORS}
 SWAPOFFSET=$((IMAGESECTORS - ORIGGPTSECTORS - ORIGSWAPSECTORS))
+# round down to a 1MiB boundary to leave room for the secondary GPT
+SWAPOFFSET=$((SWAPOFFSET / 2048 * 2048))
 
 # check original fs
 echo Checking file system...
